@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manuali di Sopravvivenza Ellenistici – Classe 3C</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f5f3ff;
+    background-image:
+      radial-gradient(ellipse at 10% 0%, #ddd6fe 0%, transparent 45%),
+      radial-gradient(ellipse at 90% 10%, #c4b5fd 0%, transparent 40%),
+      radial-gradient(ellipse at 50% 100%, #fce7f3 0%, transparent 50%);
+    min-height: 100vh;
+    font-family: 'Crimson Text', serif;
+    color: #1c1917;
+    padding: 0 0 60px;
+  }
+  .hero { text-align:center; padding:56px 20px 36px; }
+  .hero::before {
+    content:''; display:block; width:200px; height:3px;
+    background:linear-gradient(to right,transparent,#7c3aed,transparent); margin:0 auto 28px;
+  }
+  .hero-icon { font-size:56px; margin-bottom:14px; display:block; animation:bob 3s ease-in-out infinite; }
+  @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+  .hero-title {
+    font-family:'Cinzel Decorative',serif; font-size:clamp(17px,4vw,28px);
+    font-weight:700; color:#5b21b6; letter-spacing:1px; line-height:1.35; margin-bottom:10px;
+  }
+  .hero-sub { font-family:'Crimson Text',serif; font-style:italic; font-size:18px; color:#7c3aed; margin-bottom:20px; }
+  .class-badge {
+    display:inline-block; font-family:'Cinzel',serif; font-size:13px; letter-spacing:3px;
+    color:#fff; background:#7c3aed; padding:6px 24px; border-radius:30px; text-transform:uppercase;
+    box-shadow:0 4px 16px rgba(124,58,237,0.3);
+  }
+  .hero::after {
+    content:''; display:block; width:200px; height:3px;
+    background:linear-gradient(to right,transparent,#7c3aed,transparent); margin:28px auto 0;
+  }
+  .intro {
+    max-width:600px; margin:0 auto 36px; padding:0 24px; text-align:center;
+    font-size:17px; line-height:1.75; color:#57534e; font-style:italic;
+  }
+  .schools {
+    display:grid; grid-template-columns:repeat(3,1fr); gap:12px;
+    max-width:620px; margin:0 auto 44px; padding:0 24px;
+  }
+  .school-card {
+    background:#fff; border:1.5px solid #ddd6fe; border-radius:12px;
+    padding:16px 10px; text-align:center; box-shadow:0 2px 12px rgba(124,58,237,0.08);
+  }
+  .school-icon { font-size:28px; display:block; margin-bottom:6px; }
+  .school-name { font-family:'Cinzel',serif; font-size:11px; letter-spacing:1.5px; color:#5b21b6; text-transform:uppercase; font-weight:600; }
+  .school-desc { font-size:13px; color:#78716c; margin-top:4px; font-style:italic; }
+  .section-header {
+    max-width:620px; margin:0 auto 22px; padding:0 24px;
+    display:flex; align-items:center; gap:14px;
+  }
+  .section-line { flex:1; height:1.5px; background:linear-gradient(to right,#7c3aed,transparent); }
+  .section-line.right { background:linear-gradient(to left,#7c3aed,transparent); }
+  .section-label { font-family:'Cinzel',serif; font-size:11px; letter-spacing:3px; color:#7c3aed; text-transform:uppercase; white-space:nowrap; }
+  .groups { max-width:620px; margin:0 auto; padding:0 24px; display:flex; flex-direction:column; gap:14px; }
+  .group-card {
+    display:flex; align-items:stretch; border-radius:14px; overflow:hidden;
+    box-shadow:0 2px 14px rgba(0,0,0,0.07); border:1.5px solid rgba(0,0,0,0.06);
+    transition:transform 0.2s,box-shadow 0.2s; animation:fadeUp 0.45s ease both;
+  }
+  .group-card:nth-child(1){animation-delay:0.05s}
+  .group-card:nth-child(2){animation-delay:0.10s}
+  .group-card:nth-child(3){animation-delay:0.15s}
+  .group-card:nth-child(4){animation-delay:0.20s}
+  .group-card:nth-child(5){animation-delay:0.25s}
+  .group-card:nth-child(6){animation-delay:0.30s}
+  @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+  .group-card:hover { transform:translateY(-3px); box-shadow:0 8px 28px rgba(0,0,0,0.12); }
+  .group-num {
+    min-width:88px; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; padding:20px 12px; font-family:'Cinzel Decorative',serif;
+    font-size:20px; font-weight:700; gap:5px; color:#fff;
+  }
+  .group-label { font-family:'Cinzel',serif; font-size:8px; letter-spacing:2px; text-transform:uppercase; opacity:0.8; font-weight:400; }
+  .group-body { flex:1; padding:16px 20px; display:flex; flex-direction:column; justify-content:center; gap:10px; background:#fff; }
+  .link-row { display:flex; flex-direction:column; gap:3px; }
+  .link-type { font-family:'Cinzel',serif; font-size:9px; letter-spacing:2px; text-transform:uppercase; color:#a8a29e; font-weight:600; }
+  .link-val { font-size:15px; word-break:break-all; line-height:1.4; color:#1c1917; }
+  .link-val a { color:#1d4ed8; text-decoration:none; border-bottom:1px solid #93c5fd; transition:border-color 0.2s; }
+  .link-val a:hover { border-color:#1d4ed8; }
+  .link-val.empty { font-style:italic; color:#c4bfba; font-size:13px; }
+  .link-divider { height:1px; background:#f0edfb; margin:2px 0; }
+  .g1 .group-num{background:#7c3aed}
+  .g2 .group-num{background:#059669}
+  .g3 .group-num{background:#dc2626}
+  .g4 .group-num{background:#d97706}
+  .g5 .group-num{background:#0369a1}
+  .g6 .group-num{background:#be185d}
+  .footer { text-align:center; padding:46px 24px 0; max-width:620px; margin:0 auto; }
+  .footer-ornament { font-size:26px; letter-spacing:10px; color:#7c3aed; margin-bottom:10px; }
+  .footer-schools { font-family:'Cinzel',serif; font-size:11px; letter-spacing:3px; color:#7c3aed; text-transform:uppercase; opacity:0.7; }
+  @media(max-width:500px){.schools{grid-template-columns:1fr 1fr}.group-num{min-width:68px;font-size:17px}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="hero-icon">🏺</span>
+  <h1 class="hero-title">Manuali di Sopravvivenza Ellenistici</h1>
+  <p class="hero-sub">La filosofia come medicina dell'anima</p>
+  <span class="class-badge">Classe 3C</span>
+</div>
+
+<p class="intro">
+  Ogni gruppo ha costruito il proprio manuale per navigare le tempeste della vita,
+  attingendo alla saggezza degli Stoici, degli Epicurei e degli Scettici.
+</p>
+
+<div class="schools">
+  <div class="school-card">
+    <span class="school-icon">🌿</span>
+    <div class="school-name">Stoici</div>
+    <div class="school-desc">Il logos governa tutto</div>
+  </div>
+  <div class="school-card">
+    <span class="school-icon">🌸</span>
+    <div class="school-name">Epicurei</div>
+    <div class="school-desc">Giardino della quiete</div>
+  </div>
+  <div class="school-card">
+    <span class="school-icon">⚖️</span>
+    <div class="school-name">Scettici</div>
+    <div class="school-desc">L'epoché salva</div>
+  </div>
+</div>
+
+<div class="section-header">
+  <div class="section-line"></div>
+  <span class="section-label">I lavori dei gruppi</span>
+  <div class="section-line right"></div>
+</div>
+
+<div class="groups">
+
+  <div class="group-card g1">
+    <div class="group-num">I<span class="group-label">Gruppo</span></div>
+    <div class="group-body">
+      <div class="link-row">
+        <span class="link-type">Presentazione</span>
+        <div class="link-val empty">link non ancora inserito</div>
+      </div>
+      <div class="link-divider"></div>
+      <div class="link-row">
+        <span class="link-type">Lavoro</span>
+        <div class="link-val empty">link non ancora inserito</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="group-card g2">
+    <div class="group-num">II<span class="group-label">Gruppo</span></div>
+    <div class="group-body">
+      <div class="link-row">
+        <span class="link-type">Presentazione</span>
+        <div class="link-val empty">link non ancora inserito</div>
+      </div>
+      <div class="link-divider"></div>
+      <div class="link-row">
+        <span class="link-type">Lavoro</span>
+        <div class="link-val empty">link non ancora inserito</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="group-card g3">
+    <div class="group-num">III<span class="group-label">Gruppo</span></div>
+    <div class="group-body">
+      <div class="link-row">
+        <span class="link-type">Presentazione</span>
+        <div class="link-val empty">link non ancora inserito</div>
+      </div>
+      <div class="link-divider"></div>
+      <div class="link-row">
+        <span class="link-type">Lavoro</span>
+        <div class="link-val empty">link non ancora inserito</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="group-card g4">
+    <div class="group-num">IV<span class="group-label">Gruppo</span></div>
+    <div class="group-body">
+      <div class="link-row">
+        <span class="link-type">Presentazione</span>
+        <div class="link-val empty">link non ancora inserito</div>
+      </div>
+      <div class="link-divider"></div>
+      <div class="link-row">
+        <span class="link-type">Lavoro</span>
+        <div class="link-val empty">link non ancora inserito</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="group-card g5">
+    <div class="group-num">V<span class="group-label">Gruppo</span></div>
+    <div class="group-body">
+      <div class="link-row">
+        <span class="link-type">Presentazione</span>
+        <div class="link-val empty">link non ancora inserito</div>
+      </div>
+      <div class="link-divider"></div>
+      <div class="link-row">
+        <span class="link-type">Lavoro</span>
+        <div class="link-val empty">link non ancora inserito</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="group-card g6">
+    <div class="group-num">VI<span class="group-label">Gruppo</span></div>
+    <div class="group-body">
+      <div class="link-row">
+        <span class="link-type">Presentazione</span>
+        <div class="link-val empty">link non ancora inserito</div>
+      </div>
+      <div class="link-divider"></div>
+      <div class="link-row">
+        <span class="link-type">Lavoro</span>
+        <div class="link-val empty">link non ancora inserito</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-ornament">✦ ✦ ✦</div>
+  <div class="footer-schools">Stoici · Epicurei · Scettici</div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  document.querySelectorAll(".link-val").forEach(function(el) {
+    var text = el.textContent.trim();
+    if (text && text !== "link non ancora inserito" && (text.startsWith("http") || text.startsWith("www"))) {
+      var url = text.startsWith("http") ? text : "https://" + text;
+      var label = el.previousElementSibling ? el.previousElementSibling.textContent : "Apri";
+      el.classList.remove("empty");
+      el.innerHTML = "<a href=\"" + url + "\" target=\"_blank\">" + label + "</a>";
+      if (el.previousElementSibling) el.previousElementSibling.style.display = "none";
+    }
+  });
+});
+</script>
+</body>
+</html>
