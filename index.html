@@ -146,12 +146,12 @@
     <div class="group-body">
       <div class="link-row">
         <span class="link-type">Presentazione</span>
-        <div class="link-val empty">link non ancora inserito</div>
+        <div class="link-val">link non ancora inserito</div>
       </div>
       <div class="link-divider"></div>
       <div class="link-row">
         <span class="link-type">Lavoro</span>
-        <div class="link-val empty">link non ancora inserito</div>
+        <div class="link-val">link non ancora inserito</div>
       </div>
     </div>
   </div>
@@ -161,12 +161,12 @@
     <div class="group-body">
       <div class="link-row">
         <span class="link-type">Presentazione</span>
-        <div class="link-val empty">link non ancora inserito</div>
+        <div class="link-val"><a href="https://docs.google.com/document/d/1iY7111w5q74B6kw6rJXYcAE6YymWcKOHMREUfWbAubw/preview" target="_blank">Presentazione</a></div>
       </div>
       <div class="link-divider"></div>
       <div class="link-row">
         <span class="link-type">Lavoro</span>
-        <div class="link-val empty">link non ancora inserito</div>
+        <div class="link-val"><a href="https://canva.link/gxnh565p6ypyu21" target="_blank">Lavoro</a></div>
       </div>
     </div>
   </div>
@@ -176,12 +176,12 @@
     <div class="group-body">
       <div class="link-row">
         <span class="link-type">Presentazione</span>
-        <div class="link-val empty">link non ancora inserito</div>
+        <div class="link-val"><a href="https://docs.google.com/document/d/1LjwjNg1Gtz37hsXa6QSi8NQPJNjT0MsVG4u70jwMM30/preview" target="_blank">Presentazione</a></div>
       </div>
       <div class="link-divider"></div>
       <div class="link-row">
         <span class="link-type">Lavoro</span>
-        <div class="link-val empty">link non ancora inserito</div>
+        <div class="link-val"><a href="https://canva.link/5l63ofa1cy7v6sw" target="_blank">Lavoro</a></div>
       </div>
     </div>
   </div>
@@ -191,12 +191,12 @@
     <div class="group-body">
       <div class="link-row">
         <span class="link-type">Presentazione</span>
-        <div class="link-val empty">link non ancora inserito</div>
+        <div class="link-val"><a href="https://drive.google.com/file/d/1KhQwOgAq9fbS8tI9PC9CxLzwSFoxg_Xk/preview" target="_blank">Presentazione</a></div>
       </div>
       <div class="link-divider"></div>
       <div class="link-row">
         <span class="link-type">Lavoro</span>
-        <div class="link-val empty">link non ancora inserito</div>
+        <div class="link-val"><a href="https://canva.link/49zszj0buezb19i" target="_blank">Lavoro</a></div>
       </div>
     </div>
   </div>
@@ -206,12 +206,12 @@
     <div class="group-body">
       <div class="link-row">
         <span class="link-type">Presentazione</span>
-        <div class="link-val empty">link non ancora inserito</div>
+        <div class="link-val"><a href="https://docs.google.com/document/d/1cDYMCqm7sDsCQI1GJ5WZxHQE4Th54JNJRigvDZoofdw/preview" target="_blank">Presentazione</a></div>
       </div>
       <div class="link-divider"></div>
       <div class="link-row">
         <span class="link-type">Lavoro</span>
-        <div class="link-val empty">link non ancora inserito</div>
+        <div class="link-val"><a href="https://canva.link/g7fozcw6j4gabdd" target="_blank">Lavoro</a></div>
       </div>
     </div>
   </div>
@@ -221,12 +221,12 @@
     <div class="group-body">
       <div class="link-row">
         <span class="link-type">Presentazione</span>
-        <div class="link-val empty">link non ancora inserito</div>
+        <div class="link-val"><a href="https://docs.google.com/document/d/1P1LIQSMFX3ZfLEf4C1wKKfTD-dbDwE1-GsVGr2B_WLM/preview" target="_blank">Presentazione</a></div>
       </div>
       <div class="link-divider"></div>
       <div class="link-row">
         <span class="link-type">Lavoro</span>
-        <div class="link-val empty">link non ancora inserito</div>
+        <div class="link-val"><a href="https://canva.link/02dpkp1dr4owco8" target="_blank">Lavoro</a></div>
       </div>
     </div>
   </div>
@@ -242,7 +242,7 @@
 document.addEventListener("DOMContentLoaded", function() {
   document.querySelectorAll(".link-val").forEach(function(el) {
     var text = el.textContent.trim();
-    if (text && text !== "link non ancora inserito" && (text.startsWith("http") || text.startsWith("www"))) {
+    if (text && text !== "" && (text.startsWith("http") || text.startsWith("www"))) {
       var url = text.startsWith("http") ? text : "https://" + text;
       var label = el.previousElementSibling ? el.previousElementSibling.textContent : "Apri";
       el.classList.remove("empty");
